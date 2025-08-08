@@ -1,0 +1,132 @@
+/* Top navigation */
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 10px 20px;
+  border-bottom: 1px solid #e1e4e8;
+  position: sticky; top: 0; z-index: 100;
+}
+.top-nav .logo {
+  font-size: 20px; font-weight: bold; color: #3478f6;
+}
+.top-nav nav ul {
+  list-style: none; margin: 0; padding: 0; display: flex;
+}
+.top-nav nav li {
+  margin-left: 20px; cursor: pointer; color: #2c3e50;
+}
+
+/* Base */
+body {
+  margin: 0; font-family: sans-serif;
+  background-color: #f5f7fa; color: #2c3e50;
+}
+.container {
+  max-width: 1200px; margin: 20px auto; padding: 0 20px;
+}
+
+/* Tabs */
+.tabs {
+  display: flex; list-style: none; padding: 0;
+  margin-bottom: 10px; border-bottom: 2px solid #e1e4e8;
+}
+.tabs li {
+  margin-right: 30px; padding: 10px 0; cursor: pointer;
+  position: relative;
+}
+.tabs li.active { font-weight: bold; }
+.tabs li.active::after {
+  content: ""; position: absolute; bottom: -2px; left:0; right:0;
+  height: 3px; background-color: #3478f6;
+}
+
+/* Filter panel */
+.filter-panel {
+  background: #fff; padding: 15px; border: 1px solid #e1e4e8;
+  margin-bottom: 15px; display: flex; align-items: center;
+  flex-wrap: wrap;
+}
+.filter-panel select,
+.filter-panel input {
+  margin-right: 10px; padding: 5px; font-size: 14px;
+}
+.filter-panel button {
+  margin-right: 10px; padding: 6px 12px; font-size: 14px;
+  cursor: pointer;
+}
+#active-filters {
+  margin-top: 10px; width: 100%;
+}
+.filter-badge {
+  display: inline-block; background: #e1e4e8;
+  padding: 5px 8px; margin: 0 5px 5px 0; border-radius: 3px;
+  font-size: 13px;
+}
+.filter-badge span {
+  margin-left: 6px; cursor: pointer; color: #c0392b;
+}
+
+/* Tables */
+.tab-content {
+  display: none; background: #fff;
+  padding: 10px; border: 1px solid #e1e4e8;
+}
+.tab-content.active { display: block; }
+table {
+  width: 100%; border-collapse: collapse; margin-top: 10px;
+  background: #fff;
+}
+th, td {
+  padding: 12px 15px; text-align: left;
+  border-bottom: 1px solid #e1e4e8;
+}
+th {
+  background: #fafbfc; color: #586069; font-weight: normal;
+  position: relative;
+}
+th .sort-btn {
+  background: none; border: none; cursor: pointer;
+  font-size: 12px; margin-left: 5px;
+}
+tr:hover { background-color: #f1f8ff; }
+
+/* Nested tables & toggles */
+.toggle-btn {
+  background: none; border: none; cursor: pointer;
+  font-size: 14px; padding: 0 6px;
+}
+.edit-btn {
+  background: none; border: none; cursor: pointer;
+  font-size: 16px; color: #586069;
+}
+.vendor-projects td,
+.project-details td {
+  padding: 0; border: none;
+}
+.projects-table,
+.employees-table,
+.details-table {
+  width: 100%; border-collapse: collapse;
+  margin-top: 8px; border: 1px solid #e1e4e8;
+  background: #fff;
+}
+.projects-table th,
+.employees-table th {
+  background: #f0f0f0; padding: 8px;
+  border-bottom: 1px solid #e1e4e8;
+}
+.projects-table td,
+.employees-table td {
+  padding: 6px; border-bottom: 1px solid #e1e4e8;
+}
+.details-list {
+  padding: 10px 20px;
+}
+.details-list ul {
+  margin: 0; padding: 0 0 0 20px;
+}
+.details-list li {
+  margin-bottom: 6px;
+}

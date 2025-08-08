@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Third-Party Workforce Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <div><strong>Project Phoenix</strong></div>
+    <nav>
+      <a href="#">Dashboard</a>
+      <a href="#">Team</a>
+      <a href="#">Reports</a>
+      <a href="#">Settings</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <section class="main">
+      <!-- Tabs -->
+      <div class="tabs">
+        <button data-tab="employees" class="active">Employees</button>
+        <button data-tab="activities">Ongoing Activities</button>
+        <button data-tab="background">Background Checks</button>
+        <button data-tab="logs">Action Log</button>
+        <button data-tab="attendance">Assistance Tracking</button>
+        <button data-tab="settings">Project Settings</button>
+      </div>
+
+      <!-- 1) Employees Tab -->
+      <div id="tab-employees" class="tab-content active">
+        <!-- Advanced Filters -->
+        <div class="advanced-filter">
+          <button id="addAdvFilter">+ Add Filter</button>
+          <div id="advFilters" class="advanced-filters-container"></div>
+          <button id="applyAdvFilters">Apply Filters</button>
+        </div>
+        <!-- Bulk Actions -->
+        <div class="toolbar">
+          <select id="bulkActionSelect">
+            <option value="">Choose action...</option>
+            <option>Request Account</option>
+            <option>Request Password Reset</option>
+            <option>Request Mailbox</option>
+          </select>
+          <button onclick="performBulkAction()">Apply to Selected</button>
+          <button id="onboardEmployeeBtn" style="margin-left:1rem;background:#10b981;">Onboard Employee</button>
+        </div>
+        <!-- Employee Table -->
+        <table class="employee-grid" id="empTable">
+          <thead>
+            <tr>
+              <th><input type="checkbox" id="selectAll" onclick="toggleSelectAll(this)"></th>
+              <th>Name
+                <select class="col-filter" data-col="1" onchange="filterTable()">
+                  <option value="">All</option>
+                </select>
+              </th>
+              <th>Role
+                <select class="col-filter" data-col="2" onchange="filterTable()">
+                  <option value="">All</option>
+                </select>
+              </th>
+              <th>Vendor
+                <select class="col-filter" data-col="3" onchange="filterTable()">
+                  <option value="">All</option>
+                </select>
+              </th>
+              <th>Status
+                <select class="col-filter" data-col="4" onchange="filterTable()">
+                  <option value="">All</option>
+                </select>
+              </th>
+              <th>Start Date
+                <select class="col-filter" data-col="5" onchange="filterTable()">
+                  <option value="">All</option>
+                </select>
+              </th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="checkbox" class="row-select"></td>
+              <td><input type="text" value="Jane Doe"></td>
+              <td><input type="text" value="QA Analyst"></td>
+              <td><input type="text" value="TechWorks Ltd"></td>
+              <td>
+                <select>
+                  <option selected>Active</option>
+                  <option>Onboarding</option>
+                  <option>Offboarded</option>
+                </select>
+              </td>
+              <td><input type="date" value="2025-06-01"></td>
+              <td class="actions">
+                <button onclick="saveRow(this)">Save</button>
+              </td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" class="row-select"></td>
+              <td><input type="text" value="John Smith"></td>
+              <td><input type="text" value="Backend Dev"></td>
+              <td><input type="text" value="CodeCraft Inc"></td>
+              <td>
+                <select>
+                  <option>Active</option>
+                  <option selected>Onboarding</option>
+                  <option>Offboarded</option>
+                </select>
+              </td>
+              <td><input type="date" value="2025-08-10"></td>
+              <td class="actions">
+                <button onclick="saveRow(this)">Save</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 1.5) Ongoing Activities Tab -->
+      <div id="tab-activities" class="tab-content">
+        <h3>Ongoing Activities</h3>
+        <ul id="activitiesList" class="activities-list"></ul>
+      </div>
+
+      <!-- 2) Background Checks Tab -->
+      <div id="tab-background" class="tab-content">
+        <h3>Background Checks</h3>
+        <div class="bg-checks">
+          <details open>
+            <summary>Jane Doe</summary>
+            <table class="bg-table">
+              <thead>
+                <tr><th>Document</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>NDA</td>
+                  <td>Uploaded</td>
+                  <td><button onclick="alert('Upload NDA for Jane')">Upload</button></td>
+                </tr>
+                <tr>
+                  <td>Work Permit</td>
+                  <td>Pending</td>
+                  <td><button onclick="alert('Upload Work Permit for Jane')">Upload</button></td>
+                </tr>
+                <tr>
+                  <td>Certifications</td>
+                  <td>Expired</td>
+                  <td><button onclick="alert('Re-upload Certifications for Jane')">Upload</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </details>
+          <details>
+            <summary>John Smith</summary>
+            <table class="bg-table">
+              <thead>
+                <tr><th>Document</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>NDA</td>
+                  <td>Pending</td>
+                  <td><button onclick="alert('Upload NDA for John')">Upload</button></td>
+                </tr>
+                <tr>
+                  <td>Background Check</td>
+                  <td>Uploaded</td>
+                  <td><button onclick="alert('Upload Background Check for John')">Upload</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+
+      <!-- 3) Action Log Tab -->
+      <div id="tab-logs" class="tab-content">
+        <h3>Action Log</h3>
+        <table class="logs-table" id="logsTable">
+          <thead>
+            <tr>
+              <th>Employee</th>
+              <th>Action</th>
+              <th>By</th>
+              <th>Date/Time</th>
+              <th>IP Address</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <button onclick="loadMoreLogs()">See more</button>
+      </div>
+
+      <!-- 4) Assistance Tracking Tab -->
+      <div id="tab-attendance" class="tab-content">
+        <h3>Assistance Tracking</h3>
+        <div id="attendanceContainer"></div>
+      </div>
+
+      <!-- 5) Project Settings Tab -->
+      <div id="tab-settings" class="tab-content">
+        <h3>Project Settings</h3>
+        <table class="settings-table">
+          <tbody>
+            <tr>
+              <th>SOW Document</th>
+              <td><a href="#">View SOW (PDF)</a></td>
+            </tr>
+            <tr>
+              <th>Providers</th>
+              <td>TechWorks Ltd, CodeCraft Inc</td>
+            </tr>
+            <tr>
+              <th>Budget</th>
+              <td>$350,000</td>
+            </tr>
+            <tr>
+              <th>Contract Start</th>
+              <td>2025-05-01</td>
+            </tr>
+            <tr>
+              <th>Contract End</th>
+              <td>2026-05-01</td>
+            </tr>
+            <tr>
+              <th>Payment Terms</th>
+              <td>Net 30 days</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Right‐hand pane: Tasks -->
+    <aside>
+      <h3>Tasks</h3>
+      <button id="addTaskBtn">+ Add Task</button>
+      <ul id="taskList"></ul>
+    </aside>
+  </div>
+
+  <!-- Activity Details Modal -->
+  <div id="activityModal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <span class="close" id="closeActivityModal">&times;</span>
+      <h4 id="activityModalTitle"></h4>
+      <ul id="activityGates"></ul>
+    </div>
+  </div>
+
+  <!-- Onboard Employee Modal -->
+  <div id="onboardModal" class="modal" style="display:none;">
+    <div class="modal-content" style="max-width:400px;">
+      <span class="close" id="closeOnboardModal">&times;</span>
+      <h4>Onboard Employee</h4>
+      <form id="onboardForm">
+        <label>First Name<br><input type="text" name="firstName" required></label><br>
+        <label>Last Name<br><input type="text" name="lastName" required></label><br>
+        <label>Email<br><input type="email" name="email" required></label><br>
+        <label>Manager<br><input type="text" name="manager" required></label><br>
+        <label>Phone<br><input type="tel" name="phone"></label><br>
+        <label>Gender<br>
+          <input type="radio" name="gender" value="Male" required> Male
+          <input type="radio" name="gender" value="Female" required> Female
+          <input type="radio" name="gender" value="Other" required> Other
+        </label><br>
+        <label>
+          <input type="checkbox" name="requiresBgCheck"> Requires Background Check
+        </label><br>
+        <div style="margin-top:1rem;">
+          <label>Requires Mailbox?<br>
+            <input type="radio" name="reqMailbox" value="Yes" required> Yes
+            <input type="radio" name="reqMailbox" value="No" required> No
+          </label><br>
+          <label>Requires Manager Approval?<br>
+            <input type="radio" name="reqMgrApproval" value="Yes" required> Yes
+            <input type="radio" name="reqMgrApproval" value="No" required> No
+          </label><br>
+          <label>Requires Account Creation?<br>
+            <input type="radio" name="reqAccount" value="Yes" required> Yes
+            <input type="radio" name="reqAccount" value="No" required> No
+          </label>
+        </div>
+        <button type="submit" style="margin-top:1rem;background:#10b981;">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Third-Party Employee Management</title>
+  <link rel="stylesheet" href="adminStyles.css">
+</head>
+<body>
+
+  <!-- Global Top-Nav -->
+  <header class="top-nav">
+    <div class="logo">TPEM</div>
+    <nav>
+      <ul>
+        <li>Dashboard</li>
+        <li>Team</li>
+        <li>Reports</li>
+        <li>Settings</li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <ul class="tabs">
+      <li data-tab="employees" class="active">Employees</li>
+      <li data-tab="projects">Projects</li>
+      <li data-tab="vendors">Vendors</li>
+    </ul>
+
+    <!-- Employees Tab -->
+    <div id="employees" class="tab-content active">
+      <div class="filter-panel">
+        <select id="filter-column">
+          <option value="name|text">Name</option>
+          <option value="role|text">Role</option>
+          <option value="vendor|text">Vendor</option>
+          <option value="projects|text">Assigned Projects</option>
+        </select>
+        <select id="filter-operator">
+          <option value="equals">equals</option>
+          <option value="contains">contains</option>
+          <option value="less">less than</option>
+          <option value="greater">greater than</option>
+        </select>
+        <input type="text" id="filter-value" placeholder="Value..." />
+        <button id="add-filter">Add Filter</button>
+        <button id="apply-filters">Apply</button>
+        <button id="clear-filters">Clear</button>
+        <div id="active-filters"></div>
+      </div>
+
+      <table id="employees-table">
+        <thead>
+          <tr>
+            <th>
+              Name
+              <button class="sort-btn" data-col="0" data-type="text" data-order="asc">▲</button>
+            </th>
+            <th>
+              Role
+              <button class="sort-btn" data-col="1" data-type="text" data-order="asc">▲</button>
+            </th>
+            <th>
+              Vendor
+              <button class="sort-btn" data-col="2" data-type="text" data-order="asc">▲</button>
+            </th>
+            <th>
+              Assigned Projects
+              <button class="sort-btn" data-col="3" data-type="text" data-order="asc">▲</button>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-key="name">
+              <a href="#" class="employee-link" data-id="alice">Alice Johnson</a>
+            </td>
+            <td data-key="role">Developer</td>
+            <td data-key="vendor">Acme Corp</td>
+            <td data-key="projects">Project Phoenix, Project B</td>
+          </tr>
+          <tr>
+            <td data-key="name">
+              <a href="#" class="employee-link" data-id="bob">Bob Smith</a>
+            </td>
+            <td data-key="role">QA Engineer</td>
+            <td data-key="vendor">Beta Ltd</td>
+            <td data-key="projects">Project Phoenix</td>
+          </tr>
+          <tr>
+            <td data-key="name">
+              <a href="#" class="employee-link" data-id="carol">Carol Lee</a>
+            </td>
+            <td data-key="role">UX Designer</td>
+            <td data-key="vendor">Gamma Partners</td>
+            <td data-key="projects">Project Phoenix, Project C</td>
+          </tr>
+          <tr>
+            <td data-key="name">
+              <a href="#" class="employee-link" data-id="dan">Dan Brown</a>
+            </td>
+            <td data-key="role">DevOps Engineer</td>
+            <td data-key="vendor">Acme Corp</td>
+            <td data-key="projects">Project B, Project C</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Projects Tab -->
+    <div id="projects" class="tab-content">
+      <table id="projects-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>
+              Project
+              <button class="sort-btn" data-col="1" data-type="text" data-order="asc">▲</button>
+            </th>
+            <th>
+              Manager
+              <button class="sort-btn" data-col="2" data-type="text" data-order="asc">▲</button>
+            </th>
+            <th>
+              Start Date
+              <button class="sort-btn" data-col="3" data-type="date" data-order="asc">▲</button>
+            </th>
+            <th>
+              End Date
+              <button class="sort-btn" data-col="4" data-type="date" data-order="asc">▲</button>
+            </th>
+            <th>
+              Status
+              <button class="sort-btn" data-col="5" data-type="text" data-order="asc">▲</button>
+            </th>
+            <th>
+              # Employees
+              <button class="sort-btn" data-col="6" data-type="number" data-order="asc">▲</button>
+            </th>
+            <th>Risk</th>
+            <th>Edit</th>
+          </tr>
+        </thead>
+        <tbody id="projects-body"></tbody>
+      </table>
+    </div>
+
+    <!-- Vendors Tab -->
+    <div id="vendors" class="tab-content">
+      <table id="vendors-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Vendor</th>
+            <th>Responsible (External)</th>
+            <th>Total SOW</th>
+          </tr>
+        </thead>
+        <tbody id="vendors-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="adminScript.js"></script>
+</body>
+</html>

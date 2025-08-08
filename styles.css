@@ -1,0 +1,222 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: #f4f6f8;
+  color: #333;
+}
+header {
+  background: #1f2937;
+  color: #fff;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header nav a {
+  color: #fff;
+  margin-left: 1rem;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.container { display: flex; }
+.main { flex: 1; padding: 2rem; }
+
+/* Tabs */
+.tabs {
+  display: flex; border-bottom: 2px solid #ddd; margin-bottom: 1rem;
+}
+.tabs button {
+  padding: 0.5rem 1rem; border: none; background: #eee;
+  cursor: pointer; font-size: 0.9rem;
+  border-top-left-radius: 6px; border-top-right-radius: 6px;
+  margin-right: 0.5rem;
+}
+.tabs button.active {
+  background: #fff; border-bottom: 2px solid #fff;
+  font-weight: bold;
+}
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* Reusable Panels */
+.advanced-filter, .toolbar {
+  background: #fff; border: 1px solid #ddd;
+  border-radius: 6px; padding: 1rem; margin-bottom: 1rem;
+  display: flex; align-items: center; flex-wrap: wrap; gap: .75rem;
+}
+.advanced-filter select,
+.advanced-filter input,
+.advanced-filter button,
+.toolbar select,
+.toolbar button {
+  padding: 0.5rem; font-size: 0.9rem;
+  border-radius: 4px; border: 1px solid #ccc;
+}
+.advanced-filter button,
+.toolbar button {
+  background: #3b82f6; color: #fff;
+  cursor: pointer; border-color: #3b82f6;
+}
+.advanced-filters-container { flex: 1; display: flex;
+  flex-direction: column; gap: .5rem;
+}
+.adv-filter-row {
+  display: flex; gap: .5rem; align-items: center;
+}
+.adv-filter-row button.remove-filter {
+  background: #ef4444; border-color: #ef4444; color: #fff;
+}
+
+/* Employee Table */
+.employee-grid {
+  width: 100%; border-collapse: collapse;
+  background: #fff; border: 1px solid #ddd;
+  border-radius: 6px; overflow: hidden; margin-bottom: 2rem;
+}
+.employee-grid th,
+.employee-grid td {
+  padding: 0.75rem; border-bottom: 1px solid #eee;
+  text-align: left; font-size: 0.9rem;
+}
+.employee-grid th {
+  background: #f1f5f9; position: sticky; top: 0; z-index: 1;
+}
+.employee-grid th select {
+  width: 100%; margin-top: 0.3rem; padding: 0.3rem;
+  font-size: 0.85rem;
+}
+.employee-grid td input,
+.employee-grid td select {
+  width: 90%; padding: 0.3rem; font-size: 0.9rem;
+}
+.actions button {
+  padding: 0.3rem 0.6rem; background: #10b981; color: #fff;
+  border: none; border-radius: 4px; cursor: pointer;
+  font-size: 0.85rem;
+}
+
+/* Background Checks */
+.bg-checks details {
+  background: #fff; border: 1px solid #ddd;
+  border-radius: 6px; margin-bottom: 1rem;
+}
+.bg-checks summary {
+  padding: 0.75rem 1rem; cursor: pointer;
+  font-weight: bold; list-style: none;
+}
+.bg-table {
+  width: 100%; border-collapse: collapse;
+}
+.bg-table th, .bg-table td {
+  padding: 0.5rem; border-top: 1px solid #eee;
+}
+
+/* Action Log */
+.logs-table {
+  width: 100%; border-collapse: collapse;
+  background: #fff; border: 1px solid #ddd;
+  border-radius: 6px; overflow: hidden;
+  margin-bottom: 1rem;
+}
+.logs-table th, .logs-table td {
+  padding: 0.75rem; border-bottom: 1px solid #eee;
+  text-align: left; font-size: 0.9rem;
+}
+.logs-table th { background: #f1f5f9; }
+
+/* Assistance Tracking */
+#attendanceContainer details {
+  background: #fff; border: 1px solid #ddd;
+  border-radius: 6px; margin-bottom: 1rem;
+}
+#attendanceContainer summary {
+  padding: 0.75rem 1rem; cursor: pointer;
+  font-weight: bold; list-style: none;
+}
+.attend-table {
+  width: 100%; border-collapse: collapse;
+}
+.attend-table th, .attend-table td {
+  padding: 0.5rem; border-top: 1px solid #eee;
+}
+.attend-table .actions button {
+  background: #10b981; color: #fff; border: none;
+  padding: 0.3rem 0.6rem; border-radius: 4px;
+  cursor: pointer; font-size: 0.85rem;
+}
+
+/* Project Settings */
+.settings-table {
+  width: 100%; border-collapse: collapse;
+  background: #fff; border: 1px solid #ddd;
+  border-radius: 6px; overflow: hidden;
+}
+.settings-table th, .settings-table td {
+  padding: 0.75rem; border-bottom: 1px solid #eee;
+  text-align: left; font-size: 0.9rem;
+}
+.settings-table th { background: #f1f5f9; }
+
+/* Tasks Pane */
+aside {
+  width: 240px; background: #fff;
+  border-left: 1px solid #ddd; padding: 1rem;
+}
+aside h3 { margin-top: 0; margin-bottom: 0.75rem; }
+aside button {
+  width: 100%; padding: 0.5rem; margin-bottom: 1rem;
+  background: #3b82f6; color: #fff; border: none;
+  border-radius: 4px; cursor: pointer; font-size: 0.9rem;
+}
+.tasks ul {
+  list-style: none; padding: 0; margin: 0;
+  max-height: 300px; overflow-y: auto;
+}
+.tasks li {
+  display: flex; align-items: center; gap: .5rem;
+  margin-bottom: .75rem; font-size: 0.9rem;
+}
+.tasks input[type="radio"] + label {
+  transition: all 0.3s ease;
+}
+.tasks input[type="radio"]:checked + label {
+  text-decoration: line-through; opacity: 0.6;
+}
+
+/* Activities List */
+.activities-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem 0;
+}
+.activities-list li {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  margin-bottom: .75rem;
+  padding: .75rem 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.activities-list li:hover {
+  background: #f1f5f9;
+}
+
+/* Modal styles */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed; z-index: 1000; left: 0; top: 0;
+  width: 100%; height: 100%; overflow: auto;
+  background: rgba(0,0,0,0.3);
+}
+.modal-content {
+  background: #fff; margin: 5% auto; padding: 2rem 1.5rem;
+  border-radius: 8px; width: 90%; max-width: 500px;
+  position: relative;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.15);
+}
+.modal .close {
+  position: absolute; right: 1rem; top: 1rem;
+  font-size: 1.5rem; color: #888; cursor: pointer;
+}
